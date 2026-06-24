@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h2>Capture The Flag</h2>
+  <p>Solve challenges, find flags in the format <code>flag{...}</code>, and submit them.</p>
+  <div class="score">Score: <strong>{{ score }}</strong> / {{ total }} &nbsp;|&nbsp; Solved: {{ solved|length }} / {{ challenges|length }}</div>
+</section>
+
+<section class="grid">
+  {% for c in challenges %}
+    <a class="card {% if c.id in solved %}done{% endif %}" href="{{ url_for('challenge', cid=c.id) }}">
+      <div class="tag">{{ c.category }}</div>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.points }} pts</p>
+      {% if c.id in solved %}<span class="badge">SOLVED</span>{% endif %}
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

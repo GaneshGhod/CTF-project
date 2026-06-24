@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ c.title }} - Basic CTF{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">&larr; Back</a>
+<article class="challenge">
+  <div class="tag">{{ c.category }} &middot; {{ c.points }} pts</div>
+  <h2>{{ c.title }}</h2>
+  <p class="desc">{{ c.description }}</p>
+  <pre class="details">{{ c.details }}</pre>
+
+  {% if c.id == 4 %}
+    <!-- flag{html_comments_are_not_secret} -->
+  {% endif %}
+
+  <details><summary>Show hint</summary><p>{{ c.hint }}</p></details>
+
+  {% if solved %}
+    <p class="ok">You already solved this challenge.</p>
+  {% endif %}
+
+  <form method="post">
+    <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" required />
+    <button type="submit">Submit Flag</button>
+  </form>
+
+  {% if message %}
+    <p class="{{ 'ok' if success else 'err' }}">{{ message }}</p>
+  {% endif %}
+</article>
+{% endblock %}
